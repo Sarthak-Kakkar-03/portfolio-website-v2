@@ -1,0 +1,56 @@
+[
+  {
+    "name": "AWS Certified Developer – Associate",
+    "issuer": "Amazon Web Services (AWS)",
+    "issuerShort": "AWS",
+    "issued": "Nov 2026",
+    "expires": "Nov 2029",
+    "credentialId": "",
+    "url": ""
+  },
+  {
+    "name": "AWS Partner: Forward Deployed Engineer (FDE) - Validated",
+    "issuer": "Amazon Web Services (AWS)",
+    "issuerShort": "AWS",
+    "issued": "Dec 2026",
+    "expires": "Dec 2027",
+    "credentialId": "",
+    "url": ""
+  },
+  {
+    "name": "AWS Databases for Agentic AI Demonstrated",
+    "issuer": "Amazon Web Services (AWS)",
+    "issuerShort": "AWS",
+    "issued": "Dec 2026",
+    "expires": "Dec 2027",
+    "credentialId": "",
+    "url": ""
+  },
+  {
+    "name": "AWS Partner: Agentic AI Technical Learning Plan Assessment - Training Badge",
+    "issuer": "Amazon Web Services (AWS)",
+    "issuerShort": "AWS",
+    "issued": "Dec 2026",
+    "expires": "",
+    "credentialId": "",
+    "url": ""
+  },
+  {
+    "name": "SpaceXSI Partner Network Accreditation: Forward Deployed Engineer",
+    "issuer": "Grok Build",
+    "issuerShort": "GB",
+    "issued": "Dec 2026",
+    "expires": "Jun 2027",
+    "credentialId": "203674402",
+    "url": ""
+  },
+  {
+    "name": "SpaceXSI Partner Network Accreditation: Technical Architect",
+    "issuer": "Grok Build",
+    "issuerShort": "GB",
+    "issued": "Dec 2026",
+    "expires": "Jun 2027",
+    "credentialId": "203239376",
+    "url": ""
+  }
+]
