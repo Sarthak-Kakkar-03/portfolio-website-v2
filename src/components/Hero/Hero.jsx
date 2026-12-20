@@ -12,7 +12,7 @@ export default function Hero() {
       aria-label="Introduction"
       className="relative overflow-hidden"
     >
-      <div className="mx-auto flex min-h-[calc(100svh-4rem)] max-w-page flex-col justify-between gap-16 px-5 pb-10 pt-16 sm:px-8 lg:pt-24">
+      <div className="mx-auto flex max-w-page flex-col justify-between gap-20 px-5 pb-10 pt-16 sm:px-8 sm:gap-28 lg:min-h-[calc(100svh-4rem)] lg:gap-16 lg:pt-24">
         <div>
           <h1
             className="hero-in text-[clamp(3.25rem,10vw,8rem)] font-bold leading-[0.92] tracking-display"
