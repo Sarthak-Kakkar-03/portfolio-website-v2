@@ -84,11 +84,10 @@
       "User Interface Design",
       "Real-Time Communication"
     ],
-    "demo": "https://communication-assistant.netlify.app",
+    "demo": "",
     "source": "https://github.com/Sarthak-Kakkar-03/com_agent",
     "paper": ""
   },
-
   {
     "title": "Squegg Python API",
     "imageSrc": "/assets/projects/squegg_api.webp",
@@ -110,7 +109,6 @@
     "source": "https://github.com/Sarthak-Kakkar-03/Squegg_python_protocol",
     "paper": ""
   },
-
   {
     "title": "Typographic-Latent-Space",
     "imageSrc": "/assets/projects/typographic_latent_space.webp",
@@ -157,7 +155,6 @@
     "source": "https://github.com/Sarthak-Kakkar-03/Mixed-Typed-Language-Design",
     "paper": ""
   },
-
   {
     "title": "Portfolio Website",
     "imageSrc": "/assets/projects/project.webp",
@@ -184,7 +181,6 @@
     "source": "https://github.com/Sarthak-Kakkar-03/portfolio-website-v2",
     "paper": ""
   },
-
   {
     "title": "EcoSim: Dynamic Predator-Prey Ecosystem",
     "imageSrc": "/assets/projects/ecosim_cover.webp",

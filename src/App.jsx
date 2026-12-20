@@ -13,6 +13,7 @@ import About from "./components/About/About";
 import Experience from "./components/Experience/Experience";
 import ExperiencePage from "./components/Experience/ExperiencePage";
 import Projects from "./components/Projects/Projects";
+import Certifications from "./components/Certifications/Certifications";
 import Contact from "./components/Contact/Contact";
 
 /**
@@ -66,6 +67,9 @@ function HomePage() {
       <Hero />
       <Section id="experience" title="Experience">
         <Experience />
+      </Section>
+      <Section id="certifications" title="Certifications">
+        <Certifications />
       </Section>
       <Section id="projects" title="Projects">
         <Projects />

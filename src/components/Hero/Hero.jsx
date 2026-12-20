@@ -29,12 +29,18 @@ export default function Hero() {
             specialized hardware and AI-driven workflows.
           </p>
 
-          <p
-            className="hero-in mt-4 text-[0.95rem] text-muted"
+          <div
+            className="hero-in mt-5 space-y-1 text-[0.95rem] text-muted"
             style={{ "--d": "160ms" }}
           >
-            B.S. Computer Science, Northeastern University, Class of 2026
-          </p>
+            <p>
+              <span className="font-medium text-ink">
+                Associate Forward Deployed Engineer at Coforge
+              </span>
+              , Princeton, New Jersey
+            </p>
+            <p>B.S. Computer Science, Northeastern University, Class of 2026</p>
+          </div>
 
           <div
             className="hero-in mt-10 flex flex-wrap items-center gap-3"
