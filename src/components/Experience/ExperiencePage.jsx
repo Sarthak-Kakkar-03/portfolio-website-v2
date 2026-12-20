@@ -49,10 +49,10 @@ const Bullets = ({ items }) => (
 
 function Recommendation({ rec }) {
   return (
-    <figure className="rounded-2xl border border-rule bg-raised p-6 sm:p-8">
+    <figure className="rounded-2xl border border-rule border-t-warm bg-raised p-6 [border-top-width:3px] sm:p-8">
       <span
         aria-hidden="true"
-        className="block h-6 font-serif text-5xl leading-none text-accent"
+        className="block h-6 font-serif text-5xl leading-none text-warm"
       >
         “
       </span>

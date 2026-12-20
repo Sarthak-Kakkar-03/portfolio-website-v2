@@ -15,6 +15,9 @@ export default {
         accent: token("accent"),
         "accent-soft": token("accent-soft"),
         "on-accent": token("on-accent"),
+        warm: token("warm"),
+        "warm-ink": token("warm-ink"),
+        "warm-soft": token("warm-soft"),
       },
       fontFamily: {
         sans: [

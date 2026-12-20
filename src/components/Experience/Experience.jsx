@@ -33,7 +33,7 @@ function Preview({ exp }) {
 
       <p className="mt-6 leading-relaxed">{exp.description}</p>
 
-      <h4 className="mt-7 text-sm font-semibold text-muted">Highlights</h4>
+      <h4 className="mt-7 text-sm font-semibold text-accent">Highlights</h4>
       <ul className="mt-3 space-y-2.5">
         {highlights.map((a) => (
           <li key={a} className="flex gap-3 text-[0.95rem] leading-relaxed">
@@ -47,7 +47,7 @@ function Preview({ exp }) {
       </ul>
 
       {rec && (
-        <figure className="mt-8 border-l-2 border-accent pl-5">
+        <figure className="mt-8 rounded-r-xl border-l-2 border-warm bg-warm-soft/60 py-4 pl-5 pr-5">
           <blockquote className="text-[1.05rem] leading-relaxed text-ink">
             “{excerpt(rec.content)}”
           </blockquote>
@@ -75,8 +75,14 @@ function Preview({ exp }) {
         </Link>
         <p className="text-sm text-muted">
           {plural(exp.achievements.length, "achievement")}
-          {exp.recommendations.length > 0 &&
-            `, ${plural(exp.recommendations.length, "recommendation")}`}
+          {exp.recommendations.length > 0 && (
+            <>
+              ,{" "}
+              <span className="font-medium text-warm-ink">
+                {plural(exp.recommendations.length, "recommendation")}
+              </span>
+            </>
+          )}
         </p>
       </div>
     </div>
@@ -130,7 +136,7 @@ function SplitView() {
               tabIndex={active ? 0 : -1}
               onClick={() => setSelected(i)}
               className={`group relative flex items-center gap-4 border-b border-rule py-5 pl-5 pr-4 text-left transition-colors ${
-                active ? "bg-raised" : "hover:bg-raised/60"
+                active ? "bg-accent-soft" : "hover:bg-raised/60"
               }`}
             >
               <span

@@ -60,7 +60,7 @@ export default function LetterCollision() {
     <p
       ref={ref}
       aria-label={SLOGAN.join(" ")}
-      className="flex flex-wrap gap-x-[0.28em] text-[clamp(1.6rem,3.9vw,3.75rem)] font-semibold leading-none tracking-heading text-muted/70"
+      className="flex flex-wrap gap-x-[0.28em] text-[clamp(1.6rem,3.9vw,3.75rem)] font-semibold leading-none tracking-heading text-accent"
     >
       {SLOGAN.map((word) => (
         <LetterDisplay key={word} word={word} />
