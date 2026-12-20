@@ -28,10 +28,10 @@ export default function About() {
     <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
       <figure className="lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
         <img
-          src="/assets/about_img.png"
+          src="/assets/about_img.webp"
           alt="Portrait of Sarthak Kakkar"
-          width="1024"
-          height="1024"
+          width="960"
+          height="960"
           loading="lazy"
           className="aspect-[4/5] w-full max-w-sm rounded-2xl object-cover object-[50%_30%] lg:max-w-none"
         />

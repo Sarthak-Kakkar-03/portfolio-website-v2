@@ -10,9 +10,9 @@ const FEATURED = [
 
 // Logos and icons sit inside the frame; screenshots and artwork fill it.
 const CONTAIN = new Set([
-  "/assets/projects/pawtograder.png",
-  "/assets/projects/pl.png",
-  "/assets/projects/project.png",
+  "/assets/projects/pawtograder.webp",
+  "/assets/projects/pl.webp",
+  "/assets/projects/project.webp",
 ]);
 
 const featured = FEATURED.map((t) =>

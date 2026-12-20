@@ -1,7 +1,7 @@
 [
   {
     "title": "PawtoGrader",
-    "imageSrc": "/assets/projects/pawtograder.png",
+    "imageSrc": "/assets/projects/pawtograder.webp",
     "details": [
       "Led an exclusive Northeastern practicum project as Technical Lead and Client Liaison, delivering major platform extensions for PawtoGrader—an open-source educational system supporting 3,000+ Khoury College CS students.",
       "Owned technical architecture and feature planning while serving as the primary point of contact with Dr. Jonathan Bell, translating faculty needs into scalable, production-ready solutions.",
@@ -28,7 +28,7 @@
   },
   {
     "title": "Retrieval-as-a-Service (RaaS)",
-    "imageSrc": "/assets/projects/raas_page.png",
+    "imageSrc": "/assets/projects/raas_page.webp",
     "details": [
       "Built a self-hosted retrieval platform designed as a cloneable personal service that anyone can run, customize, and use as the foundation for their own RAG workflow.",
       "Created a clean full-stack experience with a Next.js frontend, FastAPI backend, and Chroma vector database for fast document retrieval.",
@@ -59,7 +59,7 @@
   },
   {
     "title": "AI Powered Communication Assistant",
-    "imageSrc": "/assets/projects/ai_com.jpg",
+    "imageSrc": "/assets/projects/ai_com.webp",
     "details": [
       "Developed an AI-driven chat workflow to streamline professional profile inquiries and automate context-aware follow-ups.",
       "Implemented real-time AI notifications delivering inquiry details (name, email, and message summaries) for rapid response and engagement.",
@@ -91,7 +91,7 @@
 
   {
     "title": "Squegg Python API",
-    "imageSrc": "/assets/projects/squegg_api.jpeg",
+    "imageSrc": "/assets/projects/squegg_api.webp",
     "details": [
       "Reverse-engineered the Bluetooth Low Energy (BLE) protocol of the Squegg smart squeeze ball to enable desktop integration.",
       "Developed an open-source Python API originally built for a medical research lab to stream grip strength data directly into analysis pipelines.",
@@ -113,7 +113,7 @@
 
   {
     "title": "Typographic-Latent-Space",
-    "imageSrc": "/assets/projects/typographic_latent_space.png",
+    "imageSrc": "/assets/projects/typographic_latent_space.webp",
     "details": [
       "Co-authored an ICLR 2023 paper, “Mapping the Typographic Latent Space of Digits as a Matter of Responsible Design.”",
       "Implemented and trained a β-VAE to learn a latent representation of digit typography, exploring controllable generative factors via distribution sampling.",
@@ -136,7 +136,7 @@
   },
   {
     "title": "Mixed-Typed Language Design",
-    "imageSrc": "/assets/projects/pl.png",
+    "imageSrc": "/assets/projects/pl.webp",
     "details": [
       "Completed an advanced programming languages course focused on the design and implementation of a mixed-typed functional language.",
       "Designed and extended a small language with both statically and dynamically typed components, emphasizing soundness and expressiveness.",
@@ -160,7 +160,7 @@
 
   {
     "title": "Portfolio Website",
-    "imageSrc": "/assets/projects/project.png",
+    "imageSrc": "/assets/projects/project.webp",
     "details": [
       "Built with React, React Router DOM, and Tailwind CSS, featuring smooth animations and transitions.",
       "Implemented dark and light mode toggle with default theme settings.",
@@ -187,7 +187,7 @@
 
   {
     "title": "EcoSim: Dynamic Predator-Prey Ecosystem",
-    "imageSrc": "/assets/projects/ecosim_cover.jpeg",
+    "imageSrc": "/assets/projects/ecosim_cover.webp",
     "details": [
       "Developed a C++ simulation modeling Predator-Prey ecosystem dynamics with advanced object-oriented programming, including inheritance and polymorphism.",
       "Implemented sophisticated critter behaviors and basic game physics to simulate realistic movements and environmental interactions.",
