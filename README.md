@@ -17,23 +17,40 @@ npm run format
 
 ## Editing content
 
-Most content is data, not markup:
+All content is data. Adding a role, project or certification means editing
+JSON and dropping an image into `public/assets/`; no component or HTML changes.
 
-| What                                               | Where                                                |
-| -------------------------------------------------- | ---------------------------------------------------- |
-| Roles, achievements, technologies, recommendations | `src/data/experience/experience.json`                |
-| Projects                                           | `src/data/projects/projects.json`                    |
-| Featured projects (top three)                      | `FEATURED` in `src/components/Projects/Projects.jsx` |
-| Email, GitHub, LinkedIn, résumé path               | `src/lib/site.js`                                    |
-| About text and areas of work                       | `src/components/About/About.jsx`                     |
-| Page title, description, link preview              | `index.html`, `public/og-image.png`                  |
+| What                                                      | Where                                 |
+| --------------------------------------------------------- | ------------------------------------- |
+| Roles, achievements, technologies, recommendations        | `src/data/experience/experience.json` |
+| Projects                                                  | `src/data/projects/projects.json`     |
+| Certifications                                            | `src/data/certifications.json`        |
+| About text, portrait and areas of work                    | `src/data/about.json`                 |
+| Name, tagline, contact links, résumé, education           | `src/data/site.json`                  |
+| Page title, description, link preview (`<head>` of index) | `src/data/site.json`                  |
 
-Each role gets its own page at `/experience/<id>`. The newest role should be
-first in `experience.json`; the "Later role" and "Earlier role" links follow
-that order.
+Notes on the fields that change how things show:
 
-Images live in `public/assets/`. Use WebP sized for how the image is shown
-(logos ~240px, people ~200px, project images ~1200px wide).
+- **Experience.** Each role gets its own page at `/experience/<id>`. Keep the
+  newest role first; the "Later role" and "Earlier role" links follow file
+  order. Mark the role you're in with `"current": true`: it gets the Current
+  badge, and it fills the role line in the hero and About's "Currently". The
+  optional `team`, `teamWebsite` and `location` fields show on its page. Empty
+  `achievements`, `responsibilities` or `technologies` show a placeholder until
+  filled. Certifications issued since a current role began are listed with it.
+- **Projects.** `"featured": true` puts a project in the large cards at the
+  top, in file order. `"imageFit": "contain"` sits a logo or icon inside its
+  frame instead of filling it like a screenshot.
+- **Certifications.** `image` is the badge art; without one a drawn seal with
+  `issuerShort` is shown. `expires` and `credentialId` are hidden when empty.
+- **`<head>` tags.** `index.html` reads `{{site.key}}` placeholders that are
+  filled from `site.json` at build time; a misspelled key fails the build.
+
+Images live in `public/assets/`, one folder per kind: `experience/` (logos
+~240px, people ~200px), `projects/` (~1200px wide), `certifications/` (badges
+240px). Use WebP. Paths in JSON start at the site root, e.g.
+`/assets/projects/pawtograder.webp`. Files in `public/` are copied to `dist/`
+as they are.
 
 ## Design system
 

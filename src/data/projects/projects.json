@@ -24,7 +24,9 @@
     ],
     "demo": "https://pawtograder.com",
     "source": "https://github.com/pawtograder/platform",
-    "paper": ""
+    "paper": "",
+    "featured": true,
+    "imageFit": "contain"
   },
   {
     "title": "Retrieval-as-a-Service (RaaS)",
@@ -55,7 +57,8 @@
     ],
     "demo": "https://raas-sk.fly.dev/",
     "source": "https://github.com/Sarthak-Kakkar-03/RAAS",
-    "paper": ""
+    "paper": "",
+    "featured": true
   },
   {
     "title": "AI Powered Communication Assistant",
@@ -86,7 +89,8 @@
     ],
     "demo": "",
     "source": "https://github.com/Sarthak-Kakkar-03/com_agent",
-    "paper": ""
+    "paper": "",
+    "featured": true
   },
   {
     "title": "Squegg Python API",
@@ -153,7 +157,8 @@
     ],
     "demo": "",
     "source": "https://github.com/Sarthak-Kakkar-03/Mixed-Typed-Language-Design",
-    "paper": ""
+    "paper": "",
+    "imageFit": "contain"
   },
   {
     "title": "Portfolio Website",
@@ -179,7 +184,8 @@
     ],
     "demo": "https://skakkar.netlify.app/",
     "source": "https://github.com/Sarthak-Kakkar-03/portfolio-website-v2",
-    "paper": ""
+    "paper": "",
+    "imageFit": "contain"
   },
   {
     "title": "EcoSim: Dynamic Predator-Prey Ecosystem",

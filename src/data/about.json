@@ -1,5 +1,37 @@
-[
-  {
-    "text": "Hey there! I’m Sarthak. Thanks for stopping by. Here’s a little about me."
-  }
-]
+{
+  "portrait": {
+    "src": "/assets/profile.webp",
+    "alt": "Portrait of Sarthak Kakkar",
+    "width": 800,
+    "height": 800
+  },
+  "lead": "I studied Computer Science at Northeastern University and now work as an Associate Forward Deployed Engineer at Coforge. I’ve always been drawn to the way different layers of technology connect.",
+  "paragraphs": [
+    "Sometimes that looks like working close to the hardware, building embedded systems that stream raw sensor data in real time. Other times it means stepping back and designing AI workflows or web applications that bring everything together into something people can use.",
+    "At the Movement NeuroScience Lab I worked on embedded systems that combined BLE stimulators and force sensors for human subject experiments. I rebuilt vendor APIs into modular asynchronous frameworks, reverse-engineered undocumented hardware, and automated the path from raw data to visualizations that clinicians could rely on in federally funded trials.",
+    "I’ve also explored how AI can be put to work beyond prototypes. During my time at Wissen Infotech I created accelerators that shortened enterprise migration timelines, built feedback loops with LangChain and LangGraph that allowed pipelines to recover from errors, and benchmarked leading LLMs to guide adoption strategies. Earlier, as a Teaching Assistant for Programming in C++, I focused on helping over one hundred students understand challenging concepts like memory management, while improving the Linux workflows the course depended on. My first internship at Applify gave me a strong foundation in backend development through Java, JDBC, SQL, and test-driven code.",
+    "Outside of formal roles I like to take on projects that mix research and creativity. I co-authored research published at ICLR on mapping typographic latent spaces with β-VAEs. I built and open-sourced a Python API for a smart squeeze ball now used in medical research labs. I also developed tools like an AI-powered communication assistant and a portfolio website that reflects my approach to both design and engineering."
+  ],
+  "areas": [
+    {
+      "title": "AI and machine learning",
+      "body": "Applying modern ML techniques to real-world problems, with experience training and fine-tuning models for performance and interpretability, and building LLM-powered applications.",
+      "tools": ["LangChain", "LangGraph"]
+    },
+    {
+      "title": "Backend development",
+      "body": "Designing and implementing scalable backend systems, with a focus on RESTful APIs, asynchronous architectures and database-driven workflows.",
+      "tools": ["Python", "Java", "C++"]
+    },
+    {
+      "title": "Frontend development",
+      "body": "Responsive, accessible interfaces built from modular component systems, with considered interactions and modern build tooling.",
+      "tools": ["React", "Tailwind CSS"]
+    },
+    {
+      "title": "Embedded software",
+      "body": "Hardware communication protocols including HID and Bluetooth, and an asynchronous architecture integrating multiple data collectors in a performance-sensitive system approved for medical research.",
+      "tools": ["HID", "Bluetooth LE"]
+    }
+  ]
+}
