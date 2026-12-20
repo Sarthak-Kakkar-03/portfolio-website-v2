@@ -2,9 +2,55 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/sk_icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sarthak's Portfolio</title>
+    <title>Sarthak Kakkar, Software Engineer</title>
+    <meta
+      name="description"
+      content="Sarthak Kakkar is a software engineer building end-to-end systems that bridge specialized hardware and AI-driven workflows. Northeastern University Computer Science, Class of 2026."
+    />
+    <meta name="author" content="Sarthak Kakkar" />
+    <link rel="canonical" href="https://skakkar.netlify.app/" />
+    <link rel="icon" type="image/png" href="/sk_icon.png" />
+    <link rel="apple-touch-icon" href="/sk_icon.png" />
+    <meta
+      name="theme-color"
+      content="#f3f5f6"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#0d1318"
+      media="(prefers-color-scheme: dark)"
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sarthak Kakkar" />
+    <meta property="og:title" content="Sarthak Kakkar, Software Engineer" />
+    <meta
+      property="og:description"
+      content="End-to-end systems that bridge specialized hardware and AI-driven workflows."
+    />
+    <meta property="og:url" content="https://skakkar.netlify.app/" />
+    <meta
+      property="og:image"
+      content="https://skakkar.netlify.app/og-image.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script>
+      // Apply the saved or system theme before first paint to avoid a flash.
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+          var dark = saved
+            ? saved === "dark"
+            : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.classList.toggle("dark", dark);
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

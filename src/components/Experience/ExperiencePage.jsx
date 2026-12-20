@@ -1,18 +1,30 @@
-import React, { use } from "react";
+import React from "react";
 import { useParams } from "react-router-dom";
 import data from "/src/data/experience/experience.json";
 import { Link } from "react-router-dom";
 import { useEffect } from "react";
 
-const ExperiencePage = () => {
+const ExperiencePage = ({ notFound = false }) => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
   const { id } = useParams();
   const exp = data.find((x) => x.id === id);
 
-  if (!exp) {
-    return <h1>Experience not found</h1>;
+  if (notFound || !exp) {
+    return (
+      <div className="mx-auto max-w-page px-5 py-32 sm:px-8">
+        <h1 className="text-4xl font-semibold tracking-heading">
+          Page not found
+        </h1>
+        <p className="mt-3 text-lg text-muted">
+          This page doesn't exist or has moved.
+        </p>
+        <Link to="/#experience" className="btn-primary mt-8">
+          Back to experience
+        </Link>
+      </div>
+    );
   }
 
   return (

@@ -2,36 +2,94 @@
 @tailwind components;
 @tailwind utilities;
 
-/* LIGHT values you gave */
+/*
+ * Colour tokens are stored as RGB channels so Tailwind can apply opacity
+ * (e.g. bg-paper/80). Light: cool paper, blue-black ink, ocean-blue accent.
+ */
 :root {
-  --highlight: #1c39bb; /* brand blue */
-  --matte: #191f22; /* near-black */
-  --surface: #f4f4f6; /* subtle gray */
-  --card: #e6e6e9ef;
+  --paper: 243 245 246;
+  --raised: 255 255 255;
+  --ink: 15 26 36;
+  --muted: 85 98 110;
+  --rule: 214 220 224;
+  --accent: 11 95 174;
+  --accent-soft: 227 238 248;
+  --on-accent: 255 255 255;
+  color-scheme: light;
 }
 
-:root.dark,
-[data-theme="dark"] {
-  --highlight: #ff8000;
-  --matte: #e6e6e6;
-  --surface: #212122;
-  --card: #020403;
+:root.dark {
+  --paper: 13 19 24;
+  --raised: 20 28 35;
+  --ink: 230 235 239;
+  --muted: 147 161 173;
+  --rule: 36 48 58;
+  --accent: 90 176 242;
+  --accent-soft: 18 41 59;
+  --on-accent: 6 18 28;
+  color-scheme: dark;
 }
 
-section[data-fullpage] {
-  scroll-snap-align: start;
-}
+@layer base {
+  html {
+    @apply bg-paper text-ink antialiased;
+    font-family: theme("fontFamily.sans");
+    font-size: 106.25%; /* 17px body */
+    scroll-padding-top: 5rem;
+    text-rendering: optimizeLegibility;
+  }
 
-@media (min-width: 768px) {
-  html,
   body {
-    scroll-padding-top: 4rem;
+    @apply bg-paper text-ink;
+    line-height: 1.6;
+  }
+
+  ::selection {
+    @apply bg-accent text-on-accent;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
-* {
-  font-family: "Outfit", Arial, Helvetica, sans-serif;
-}
 
-html {
-  background-color: var(--surface);
+@layer components {
+  /* Underline that grows from the left; used for text links. */
+  .link {
+    @apply underline decoration-rule decoration-1 underline-offset-[0.25em] transition-colors hover:text-accent hover:decoration-accent;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[0.95rem] font-medium transition-colors;
+  }
+
+  .btn-primary {
+    @apply btn bg-ink text-paper hover:bg-accent hover:text-on-accent;
+  }
+
+  .btn-quiet {
+    @apply btn border border-rule text-ink hover:border-ink;
+  }
+
+  .tag {
+    @apply inline-flex items-center rounded-full border border-rule px-2.5 py-0.5 text-[0.8rem] text-muted;
+  }
 }
