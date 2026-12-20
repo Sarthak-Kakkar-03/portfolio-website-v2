@@ -2,6 +2,8 @@ import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   EXPERIENCE,
+  companyLine,
+  credentialsDuring,
   excerpt,
   featuredRecommendation,
   formatDuration,
@@ -9,12 +11,14 @@ import {
 } from "../../lib/experience";
 import { ArrowRightIcon } from "../ui/icons";
 import CompanyLogo from "./CompanyLogo";
+import { CredentialStrip, CurrentBadge, Placeholder } from "./CurrentRole";
 
 const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 function Preview({ exp }) {
   const rec = featuredRecommendation(exp);
   const highlights = exp.achievements.slice(0, 3);
+  const credentials = credentialsDuring(exp);
 
   return (
     <div className="panel-in flex h-full flex-col">
@@ -24,9 +28,10 @@ function Preview({ exp }) {
           <h3 className="text-2xl font-semibold leading-tight tracking-heading">
             {exp.position}
           </h3>
-          <p className="mt-1 text-ink/80">{exp.companyName}</p>
-          <p className="text-sm tabular-nums text-muted">
+          <p className="mt-1 text-ink/80">{companyLine(exp)}</p>
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm tabular-nums text-muted">
             {formatDuration(exp.duration)}
+            {exp.current && <CurrentBadge />}
           </p>
         </div>
       </div>
@@ -34,17 +39,34 @@ function Preview({ exp }) {
       <p className="mt-6 leading-relaxed">{exp.description}</p>
 
       <h4 className="mt-7 text-sm font-semibold text-accent">Highlights</h4>
-      <ul className="mt-3 space-y-2.5">
-        {highlights.map((a) => (
-          <li key={a} className="flex gap-3 text-[0.95rem] leading-relaxed">
-            <span
-              aria-hidden="true"
-              className="mt-[0.7em] h-px w-3 shrink-0 bg-accent"
-            />
-            <span>{a}</span>
-          </li>
-        ))}
-      </ul>
+      {highlights.length > 0 ? (
+        <ul className="mt-3 space-y-2.5">
+          {highlights.map((a) => (
+            <li key={a} className="flex gap-3 text-[0.95rem] leading-relaxed">
+              <span
+                aria-hidden="true"
+                className="mt-[0.7em] h-px w-3 shrink-0 bg-accent"
+              />
+              <span>{a}</span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div className="mt-3">
+          <Placeholder exp={exp} />
+        </div>
+      )}
+
+      {credentials.length > 0 && (
+        <>
+          <h4 className="mt-7 text-sm font-semibold text-accent">
+            Credentials earned in this role
+          </h4>
+          <div className="-ml-1 mt-2">
+            <CredentialStrip credentials={credentials} />
+          </div>
+        </>
+      )}
 
       {rec && (
         <figure className="mt-8 rounded-r-xl border-l-2 border-warm bg-warm-soft/60 py-4 pl-5 pr-5">
@@ -74,7 +96,9 @@ function Preview({ exp }) {
           <ArrowRightIcon size={18} />
         </Link>
         <p className="text-sm text-muted">
-          {plural(exp.achievements.length, "achievement")}
+          {exp.achievements.length > 0
+            ? plural(exp.achievements.length, "achievement")
+            : plural(credentials.length, "credential")}
           {exp.recommendations.length > 0 && (
             <>
               ,{" "}
@@ -149,15 +173,19 @@ function SplitView() {
                 <span
                   className={`block font-semibold ${active ? "text-ink" : "text-ink/80"}`}
                 >
-                  {item.companyName}
+                  {companyLine(item)}
                 </span>
                 <span className="mt-0.5 block truncate text-sm text-muted">
                   {item.position}
                 </span>
               </span>
-              <span className="text-sm tabular-nums text-muted">
-                {startYear(item.duration)}
-              </span>
+              {item.current ? (
+                <CurrentBadge />
+              ) : (
+                <span className="text-sm tabular-nums text-muted">
+                  {startYear(item.duration)}
+                </span>
+              )}
             </button>
           );
         })}
@@ -188,10 +216,14 @@ function ListView() {
             <CompanyLogo src={exp.logoPath} size="sm" />
             <span className="min-w-0 flex-1">
               <span className="flex items-baseline justify-between gap-3">
-                <span className="font-semibold">{exp.companyName}</span>
-                <span className="text-sm tabular-nums text-muted">
-                  {startYear(exp.duration)}
-                </span>
+                <span className="font-semibold">{companyLine(exp)}</span>
+                {exp.current ? (
+                  <CurrentBadge />
+                ) : (
+                  <span className="text-sm tabular-nums text-muted">
+                    {startYear(exp.duration)}
+                  </span>
+                )}
               </span>
               <span className="mt-0.5 block text-sm text-muted">
                 {exp.position}

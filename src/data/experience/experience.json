@@ -1,5 +1,22 @@
 [
   {
+    "id": "coforge-momentuum-blue-2026",
+    "companyName": "Coforge",
+    "companyWebsite": "https://www.coforge.com/",
+    "team": "Momentuum blue",
+    "teamWebsite": "https://www.coforge.com/capabilities/artificial-intelligence/momentuum-blue",
+    "current": true,
+    "location": "Princeton, New Jersey",
+    "position": "Associate Forward Deployed Engineer",
+    "logoPath": "/assets/experience/coforge_logo.webp",
+    "description": "Momentuum blue is Coforge’s Forward Deployed Engineering unit. It embeds small engineering pods in client environments to design, build and scale AI systems and autonomous agents for enterprises, and holds each engineer accountable for the business outcome.",
+    "duration": "October 2026 - Present",
+    "responsibilities": [],
+    "achievements": [],
+    "technologies": [],
+    "recommendations": []
+  },
+  {
     "id": "fresenius-co-op-2026",
     "companyName": "Fresenius Medical Care (NxStage)",
     "companyWebsite": "https://www.freseniusmedicalcare.com/",
@@ -75,7 +92,6 @@
       }
     ]
   },
-
   {
     "id": "mnl_co-op-2025",
     "companyName": "Movement Neuroscience Lab",

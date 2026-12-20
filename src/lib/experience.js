@@ -1,3 +1,4 @@
+import certifications from "../data/certifications.json";
 import experience from "../data/experience/experience.json";
 
 export const EXPERIENCE = experience;
@@ -65,4 +66,28 @@ export function neighbours(id) {
     newer: i > 0 ? EXPERIENCE[i - 1] : null,
     older: i >= 0 && i < EXPERIENCE.length - 1 ? EXPERIENCE[i + 1] : null,
   };
+}
+
+/** "Momentuum blue at Coforge", or just the company when there is no team. */
+export function companyLine(exp) {
+  return exp.team ? `${exp.team} at ${exp.companyName}` : exp.companyName;
+}
+
+const MONTH_INDEX = Object.values(MONTHS);
+
+/** "Nov 2026" or "November 2026" → a sortable number, or NaN. */
+function monthValue(text) {
+  const [month, year] = shortMonth(text).split(/\s+/);
+  const m = MONTH_INDEX.indexOf(month);
+  return m < 0 || !year ? NaN : Number(year) * 12 + m;
+}
+
+/**
+ * Certifications issued while a current role has been running, matched by
+ * date alone. Past roles return none.
+ */
+export function credentialsDuring(exp) {
+  if (!exp.current) return [];
+  const start = monthValue(exp.duration.split(/\s+-\s+/)[0]);
+  return certifications.filter((c) => monthValue(c.issued) >= start);
 }
