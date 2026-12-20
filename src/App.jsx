@@ -1,73 +1,100 @@
-// App.tsx
 import { useEffect } from "react";
 import {
   createBrowserRouter,
+  Outlet,
   RouterProvider,
   useLocation,
 } from "react-router-dom";
 import Header from "./components/header/header";
+import Footer from "./components/Footer/Footer";
 import Section from "./components/Section";
 import Hero from "./components/Hero/Hero";
 import About from "./components/About/About";
 import Experience from "./components/Experience/Experience";
 import ExperiencePage from "./components/Experience/ExperiencePage";
 import Projects from "./components/Projects/Projects";
+import Certifications from "./components/Certifications/Certifications";
 import Contact from "./components/Contact/Contact";
-import Footer from "./components/Footer/Footer";
 
-function ScrollToHash() {
-  const { hash } = useLocation();
+/**
+ * On navigation: scroll to the hash target if there is one (retrying while
+ * the page lays out), otherwise start the new page at the top.
+ */
+function ScrollManager() {
+  const { pathname, hash } = useLocation();
+
   useEffect(() => {
-    if (!hash) return;
-    const el = document.getElementById(hash.slice(1));
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, [hash]);
+    if (!hash) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
+    let tries = 0;
+    let frame;
+    const go = () => {
+      const el = document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (el) el.scrollIntoView({ block: "start" });
+      else if (tries++ < 30) frame = requestAnimationFrame(go);
+    };
+    frame = requestAnimationFrame(go);
+    return () => cancelAnimationFrame(frame);
+  }, [pathname, hash]);
+
   return null;
 }
 
-function HomePage() {
+function Layout() {
   return (
     <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
+      >
+        Skip to content
+      </a>
+      <ScrollManager />
       <Header />
-      <ScrollToHash />
-      <Section id="hero">
-        <Hero />
-      </Section>
-      <Section id="about" className="flex items-start justify-center">
-        <About />
-      </Section>
-      <Section id="experience">
-        <Experience />
-      </Section>
-      <Section id="projects">
-        <Projects />
-      </Section>
-      <Section id="contact">
-        <Contact />
-      </Section>
+      <main id="main" tabIndex={-1} className="outline-none">
+        <Outlet />
+      </main>
       <Footer />
     </>
   );
 }
 
+function HomePage() {
+  return (
+    <>
+      <Hero />
+      <Section id="experience" title="Experience">
+        <Experience />
+      </Section>
+      <Section id="certifications" title="Certifications">
+        <Certifications />
+      </Section>
+      <Section id="projects" title="Projects">
+        <Projects />
+      </Section>
+      <Section id="about" title="About">
+        <About />
+      </Section>
+      <Section id="contact" title="Contact">
+        <Contact />
+      </Section>
+    </>
+  );
+}
+
 const router = createBrowserRouter([
-  { path: "/", element: <HomePage /> },
   {
-    path: "/experience/:id",
-    element: (
-      <>
-        <ExperiencePage />
-      </>
-    ),
+    element: <Layout />,
+    children: [
+      { path: "/", element: <HomePage /> },
+      { path: "/experience/:id", element: <ExperiencePage /> },
+      { path: "*", element: <ExperiencePage notFound /> },
+    ],
   },
 ]);
 
 export default function App() {
-  return (
-    <div className="min-h-screen bg-surface">
-      <main className="flex-1 overscroll-contain focus:outline-none lg:snap-y lg:snap-proximity lg:scroll-pt-16">
-        <RouterProvider router={router} />
-      </main>
-    </div>
-  );
+  return <RouterProvider router={router} />;
 }

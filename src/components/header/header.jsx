@@ -1,158 +1,200 @@
-import React from "react";
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { NAV_SECTIONS, SITE } from "../../lib/site";
+import { useTheme } from "../../lib/theme";
+import { CloseIcon, MenuIcon, MoonIcon, SunIcon } from "../ui/icons";
 
-const Header = () => {
-  const [isOpen, setIsOpen] = useState(false);
+/** Tracks which home-page section is currently in view. */
+function useActiveSection(enabled) {
+  const [active, setActive] = useState(null);
 
-  const navLinks = [
-    { label: "Home", id: "hero" },
-    { label: "About", id: "about" },
-    { label: "Experience", id: "experience" },
-    { label: "Projects", id: "projects" },
-    { label: "Contact", id: "contact" },
-  ];
-
-  const handleNavClick = (id) => (e) => {
-    e.preventDefault();
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
+  useEffect(() => {
+    if (!enabled) {
+      setActive(null);
+      return;
     }
-    setIsOpen(false);
-  };
+    const els = NAV_SECTIONS.map(({ id }) =>
+      document.getElementById(id),
+    ).filter(Boolean);
+    if (!els.length) return;
 
-  const links = navLinks.map(({ label, id }) => (
-    <li key={id}>
-      <a
-        href={`#${id}`}
-        onClick={handleNavClick(id)}
-        className={`font-medium lg:font-light lg:text-lg ${
-          label === "Contact"
-            ? "text-highlight"
-            : "text-matte hover:text-highlight"
-        } hover:cursor-pointer`}
-      >
-        {label}
-      </a>
-    </li>
-  ));
+    const visible = new Map();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => visible.set(e.target.id, e.isIntersecting));
+        const first = NAV_SECTIONS.find(({ id }) => visible.get(id));
+        setActive(first ? first.id : null);
+      },
+      // A section counts as current while it crosses the upper-middle band.
+      { rootMargin: "-35% 0px -55% 0px" },
+    );
+    els.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [enabled]);
 
-  const toggleTheme = () => {
-    const root = document.documentElement;
-    const isDark = root.classList.toggle("dark");
-  };
+  return active;
+}
 
-  const mainMenu = (
-    <nav
-      className="z-40 bg-card sticky top-0 w-full flex justify-between lg:p-5 p-2 text-sm shadow-sm box-border"
-      style={{ height: "4rem" }}
-    >
-      <Link to={"/"} className="h-max-full flex justify-center">
-        <img
-          className="h-max-full hidden lg:block max-h-[40px]"
-          src="/assets/sk_icon.png"
-          alt="SK logo"
-        />
-      </Link>
+const Logo = () => (
+  <img
+    src={SITE.logo}
+    alt=""
+    width="40"
+    height="32"
+    // The monogram is silver: render it as a solid ink silhouette on light.
+    className="h-8 w-auto brightness-0 dark:brightness-100"
+  />
+);
 
-      <div className="hidden lg:flex flex-1 lg:max-w-3xl justify-center items-center">
-        <ul className="flex flex-1 justify-between">{links}</ul>
-      </div>
+export default function Header() {
+  const { pathname } = useLocation();
+  const isHome = pathname === "/";
+  const active = useActiveSection(isHome);
+  const { isDark, toggle } = useTheme();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-      <button className="hidden lg:block" onClick={toggleTheme}>
-        <svg
-          className="h-full fill-current text-black dark:text-highlight"
-          viewBox="0 0 48 48"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <title>dark-mode-solid</title>
-          <g id="Layer_2" data-name="Layer 2">
-            <g id="Icons">
-              <g>
-                <rect width="48" height="48" fill="none" />
-                <g>
-                  <path d="M14,24A10,10,0,0,0,24,34V14A10,10,0,0,0,14,24Z" />
-                  <path d="M24,2A22,22,0,1,0,46,24,21.9,21.9,0,0,0,24,2ZM6,24A18.1,18.1,0,0,1,24,6v8a10,10,0,0,1,0,20v8A18.1,18.1,0,0,1,6,24Z" />
-                </g>
-              </g>
-            </g>
-          </g>
-        </svg>
-      </button>
-      <div className="flex lg:hidden flex-1 items-center justify-between p-1">
-        <Link to={"/"} className="h-max-full flex justify-center">
-          <img
-            className="h-full max-h-[40px]"
-            src="/assets/sk_icon.png"
-            alt=""
-          />
-        </Link>
-        <button
-          onClick={() => {
-            setIsOpen(!isOpen);
-          }}
-        >
-          <svg
-            width="25px"
-            height="25px"
-            viewBox="0 0 24 24"
-            className="stroke-matte fill-matte"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              fillRule="evenodd"
-              clipRule="evenodd"
-              d="M4 5C3.44772 5 3 5.44772 3 6C3 6.55228 3.44772 7 4 7H20C20.5523 7 21 6.55228 21 6C21 5.44772 20.5523 5 20 5H4ZM7 12C7 11.4477 7.44772 11 8 11H20C20.5523 11 21 11.4477 21 12C21 12.5523 20.5523 13 20 13H8C7.44772 13 7 12.5523 7 12ZM13 18C13 17.4477 13.4477 17 14 17H20C20.5523 17 21 17.4477 21 18C21 18.5523 20.5523 19 20 19H14C13.4477 19 13 18.5523 13 18Z"
-            />
-          </svg>
-        </button>
-      </div>
-    </nav>
-  );
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-  const openMenu = (
-    <div
-      className={`fixed inset-0 bg-surface w-full h-screen p-2 z-50 transition-transform duration-500 ease-out ${
-        isOpen ? "translate-x-0" : "translate-x-full"
-      }`}
-    >
-      <div className="flex flex-1 w-full justify-end items-center p-2">
-        <button
-          onClick={() => {
-            setIsOpen(!isOpen);
-          }}
-        >
-          <svg
-            className="stroke-matte fill-matte"
-            width="25px"
-            height="25px"
-            viewBox="0 0 24 24"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M19 5L5 19M5.00001 5L19 19"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </button>
-      </div>
-      <div className="flex h-full flex-col justify-start items-start ml-8">
-        <ul className="flex flex-1 flex-col justify-start gap-6 gap-y-10 text-3xl bold">
-          {links}
-        </ul>
-      </div>
-    </div>
-  );
+  // Close the mobile menu on navigation and with Escape; lock page scroll.
+  useEffect(() => setMenuOpen(false), [pathname]);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e) => e.key === "Escape" && setMenuOpen(false);
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
+
+  const themeLabel = isDark ? "Switch to light theme" : "Switch to dark theme";
 
   return (
     <>
-      {mainMenu}
-      {openMenu}
+      <header
+        className={`sticky top-0 z-40 border-b backdrop-blur-md transition-colors ${
+          scrolled || !isHome
+            ? "border-rule bg-paper/85"
+            : "border-transparent bg-paper/0"
+        }`}
+      >
+        <div className="mx-auto flex h-16 max-w-page items-center justify-between gap-6 px-5 sm:px-8">
+          <Link
+            to="/"
+            className="flex items-center gap-3 rounded"
+            aria-label={`${SITE.name}, home`}
+            onClick={() => isHome && window.scrollTo({ top: 0 })}
+          >
+            <Logo />
+            <span className="hidden whitespace-nowrap text-[0.95rem] font-semibold tracking-heading lg:inline">
+              {SITE.name}
+            </span>
+          </Link>
+
+          <nav aria-label="Main" className="hidden md:block">
+            <ul className="flex items-center gap-1">
+              {NAV_SECTIONS.map(({ id, label }) => (
+                <li key={id}>
+                  <Link
+                    to={`/#${id}`}
+                    aria-current={active === id ? "location" : undefined}
+                    className={`rounded-full px-3.5 py-1.5 text-[0.95rem] transition-colors ${
+                      active === id
+                        ? "bg-accent-soft text-accent"
+                        : "text-muted hover:text-ink"
+                    }`}
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={toggle}
+              aria-label={themeLabel}
+              title={themeLabel}
+              className="grid h-10 w-10 place-items-center rounded-full text-muted transition-colors hover:bg-raised hover:text-ink"
+            >
+              {isDark ? <SunIcon /> : <MoonIcon />}
+            </button>
+            <a
+              href={SITE.resume}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary hidden !px-4 !py-2 md:inline-flex"
+            >
+              Résumé
+            </a>
+            <button
+              type="button"
+              className="grid h-10 w-10 place-items-center rounded-full md:hidden"
+              aria-label="Open menu"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              onClick={() => setMenuOpen(true)}
+            >
+              <MenuIcon size={22} />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Mobile menu: outside <header>, whose backdrop-filter would trap position:fixed. */}
+      <div
+        id="mobile-menu"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu"
+        className={`fixed inset-0 z-50 flex flex-col bg-paper transition-[opacity,visibility] duration-200 md:hidden ${
+          menuOpen ? "visible opacity-100" : "invisible opacity-0"
+        }`}
+      >
+        <div className="flex h-16 items-center justify-between px-5">
+          <Logo />
+          <button
+            type="button"
+            className="grid h-10 w-10 place-items-center rounded-full"
+            aria-label="Close menu"
+            onClick={() => setMenuOpen(false)}
+          >
+            <CloseIcon size={22} />
+          </button>
+        </div>
+        <nav aria-label="Mobile" className="flex-1 px-5 pt-6">
+          <ul className="flex flex-col">
+            {NAV_SECTIONS.map(({ id, label }) => (
+              <li key={id} className="border-b border-rule">
+                <Link
+                  to={`/#${id}`}
+                  onClick={() => setMenuOpen(false)}
+                  className="block py-4 text-3xl font-semibold tracking-heading"
+                >
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <a
+            href={SITE.resume}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary mt-8 w-full"
+          >
+            View résumé
+          </a>
+        </nav>
+      </div>
     </>
   );
-};
-
-export default Header;
+}

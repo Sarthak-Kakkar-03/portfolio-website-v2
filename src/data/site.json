@@ -1,0 +1,22 @@
+{
+  "name": "Sarthak Kakkar",
+  "title": "Sarthak Kakkar, Software Engineer",
+  "tagline": "Software engineer building end-to-end systems that bridge specialized hardware and AI-driven workflows.",
+  "description": "Sarthak Kakkar is an Associate Forward Deployed Engineer at Coforge, building end-to-end systems that bridge specialized hardware and AI-driven workflows. Northeastern University Computer Science, Class of 2026.",
+  "shareDescription": "End-to-end systems that bridge specialized hardware and AI-driven workflows.",
+  "url": "https://skakkar.netlify.app/",
+  "shareImage": "/og-image.png",
+  "favicon": "/sk_icon.png",
+  "logo": "/assets/sk_icon.webp",
+  "email": "kakkar.sar@gmail.com",
+  "github": "https://github.com/Sarthak-Kakkar-03",
+  "linkedin": "https://www.linkedin.com/in/sarthakkakkar03",
+  "resume": "/Sarthak_Kakkar_resume.pdf",
+  "education": {
+    "school": "Northeastern University",
+    "url": "https://www.northeastern.edu/",
+    "degree": "Bachelor of Science in Computer Science",
+    "degreeShort": "B.S. Computer Science",
+    "classOf": "2026"
+  }
+}

@@ -1,159 +1,300 @@
-import React, { use } from "react";
-import { useParams } from "react-router-dom";
-import data from "/src/data/experience/experience.json";
-import { Link } from "react-router-dom";
 import { useEffect } from "react";
+import { Link, useParams } from "react-router-dom";
+import {
+  EXPERIENCE,
+  companyLine,
+  credentialsDuring,
+  formatDuration,
+  neighbours,
+} from "../../lib/experience";
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  ExternalIcon,
+  LinkedInIcon,
+} from "../ui/icons";
+import CompanyLogo from "./CompanyLogo";
+import { CredentialList, CurrentBadge, Placeholder } from "./CurrentRole";
 
-const ExperiencePage = () => {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
-  const { id } = useParams();
-  const exp = data.find((x) => x.id === id);
-
-  if (!exp) {
-    return <h1>Experience not found</h1>;
-  }
-
+function NotFound() {
   return (
-    <div className="text-matte p-5 flex justify-center items-start">
-      <div className="flex flex-col p-2 lg:p-5 bg-card rounded-xl shadow gap-3 max-w-[900px]">
-        <div className=" hover:text-highlight mb-5">
-          <Link to={"/#experience"}>&larr; Back to Experience</Link>
-        </div>
-        <div className="flex gap-3">
-          <a href={exp.companyWebsite} target="_blank">
-            <div
-              className="rounded-xl aspect-square flex justify-center items-center
-            bg-surface p-1.5 max-h-[75px] lg:max-h-[150px] 
-            transition-all hover:-translate-y-1 hover:scale-[1.02]"
-            >
-              <img src={exp.logoPath} alt="Company Logo"></img>
-            </div>
-          </a>
-          <div className="flex flex-col">
-            <h1 className="text-xl lg:text-4xl font-bold">{exp.position}</h1>
-            <a
-              className="text-lg lg:text-3xl hover:text-highlight"
-              href={exp.companyWebsite}
-              target="_blank"
-            >
-              {exp.companyName}
-            </a>
-            <p className="text-lg text-highlight">{exp.duration}</p>
-          </div>
-        </div>
-        <PageSection title={"Overview"}>
-          <div>{exp.description}</div>
-        </PageSection>
-        <PageSection title={"Responsibilities"}>
-          <ul className="list-disc list-outside pl-6 gap-2 flex flex-col">
-            {exp.responsibilities.map((responsibility, idx) => {
-              return <li key={`resp-${idx}`}>{responsibility}</li>;
-            })}
-          </ul>
-        </PageSection>
-        <PageSection title={"Key Achievements"}>
-          <ul className="list-disc list-outside pl-6 flex flex-col gap-2">
-            {exp.achievements.map((achievement, idx) => {
-              return <li key={`ach-${idx}`}>{achievement}</li>;
-            })}
-          </ul>
-        </PageSection>
-        <PageSection title={"Technologies and Skills"}>
-          <div className="flex flex-wrap gap-3">
-            {exp.technologies.map((tech, idx) => {
-              //console.log(tech);
-              return (
-                <div
-                  key={`tech-${idx}`}
-                  className="p-2 bg-surface rounded-xl shadow font-semibold text-sm"
-                >
-                  {tech}
-                </div>
-              );
-            })}
-          </div>
-        </PageSection>
-        {exp.recommendations.length !== 0 && (
-          <PageSection title="Recommendations">
-            {exp.recommendations.map((rec, idx) => (
-              <div
-                key={`rec-${idx}`}
-                className="flex flex-col lg:flex-row gap-5 lg:items-start  items-center"
-              >
-                <div className="lg:w-1/3 lg:flex-shrink-0 flex flex-col  gap-2 items-center group text-center">
-                  {rec.image ? (
-                    <img
-                      src={rec.image}
-                      alt={rec.name}
-                      className="w-24 h-24 lg:w-28 lg:h-28 rounded-xl object-cover bg-surface transition-all hover:-translate-y-1 hover:scale-[1.05]"
-                    />
-                  ) : (
-                    <div className="w-24 h-24 lg:w-28 lg:h-28 rounded-xl bg-surface" />
-                  )}
-                  <h2 className="text-lg font-semibold">{rec.name}</h2>
-                  <h2 className="text-lg">{rec.position}</h2>
-                  <h2 className="text-lg">{rec.relation}</h2>
-                  <a
-                    href={rec.linkedIn}
-                    target="_blank"
-                    className="transition-all hover:scale-[1.35] duration-300 group-hover:text-highlight hover:translate-y-1"
-                  >
-                    <svg
-                      className="fill-current line-current"
-                      width="25px"
-                      height="25px"
-                      viewBox="0 0 20 20"
-                      version="1.1"
-                      xmlns="http://www.w3.org/2000/svg"
-                      xmlnsXlink="http://www.w3.org/1999/xlink"
-                    >
-                      <title>linkedin [#161]</title>
-                      <desc>Created with Sketch.</desc>
-                      <defs></defs>
-                      <g id="Page-1" strokeWidth="1" fillRule="evenodd">
-                        <g
-                          id="Dribbble-Light-Preview"
-                          transform="translate(-180.000000, -7479.000000)"
-                        >
-                          <g
-                            id="icons"
-                            transform="translate(56.000000, 160.000000)"
-                          >
-                            <path
-                              d="M144,7339 L140,7339 L140,7332.001 C140,7330.081 139.153,7329.01 137.634,7329.01 C135.981,7329.01 135,7330.126 135,7332.001 L135,7339 L131,7339 L131,7326 L135,7326 L135,7327.462 C135,7327.462 136.255,7325.26 139.083,7325.26 C141.912,7325.26 144,7326.986 144,7330.558 L144,7339 L144,7339 Z M126.442,7323.921 C125.093,7323.921 124,7322.819 124,7321.46 C124,7320.102 125.093,7319 126.442,7319 C127.79,7319 128.883,7320.102 128.883,7321.46 C128.884,7322.819 127.79,7323.921 126.442,7323.921 L126.442,7323.921 Z M124,7339 L129,7339 L129,7326 L124,7326 L124,7339 Z"
-                              id="linkedin-[#161]"
-                            ></path>
-                          </g>
-                        </g>
-                      </g>
-                    </svg>
-                  </a>
-                </div>
+    <div className="mx-auto max-w-page px-5 py-32 sm:px-8">
+      <h1 className="text-4xl font-semibold tracking-heading">
+        Page not found
+      </h1>
+      <p className="mt-3 text-lg text-muted">
+        This page doesn't exist or has moved.
+      </p>
+      <Link to="/#experience" className="btn-primary mt-8">
+        <ArrowLeftIcon size={18} />
+        Back to experience
+      </Link>
+    </div>
+  );
+}
 
-                {/* Right column */}
-                <div className="lg:w-2/3 lg:min-w-0 leading-relaxed bg-surface p-2 rounded lg:text-left text-center max-w-[400px] lg:max-w-none">
-                  {rec.content}
-                </div>
-              </div>
-            ))}
-          </PageSection>
+const Block = ({ title, children }) => (
+  <section className="border-t border-rule pt-8">
+    <h2 className="text-xl font-semibold tracking-heading">{title}</h2>
+    <div className="mt-5">{children}</div>
+  </section>
+);
+
+const Bullets = ({ items, exp, empty }) =>
+  items.length === 0 ? (
+    <Placeholder exp={exp}>{empty}</Placeholder>
+  ) : (
+    <ul className="space-y-3.5">
+      {items.map((item) => (
+        <li key={item} className="flex gap-3.5 leading-relaxed">
+          <span
+            aria-hidden="true"
+            className="mt-[0.8em] h-px w-3 shrink-0 bg-accent"
+          />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+
+function Recommendation({ rec }) {
+  return (
+    <figure className="rounded-2xl border border-rule border-t-warm bg-raised p-6 [border-top-width:3px] sm:p-8">
+      <span
+        aria-hidden="true"
+        className="block h-6 font-serif text-5xl leading-none text-warm"
+      >
+        “
+      </span>
+      <blockquote className="mt-2 text-[1.05rem] leading-[1.75] sm:text-lg">
+        {rec.content}
+      </blockquote>
+      <figcaption className="mt-6 flex items-center gap-4 border-t border-rule pt-5">
+        {rec.image ? (
+          <img
+            src={rec.image}
+            alt=""
+            loading="lazy"
+            className="h-12 w-12 rounded-full object-cover"
+          />
+        ) : (
+          <span className="h-12 w-12 rounded-full bg-paper" />
         )}
-      </div>
-    </div>
+        <span className="min-w-0 flex-1">
+          <span className="block font-semibold">{rec.name}</span>
+          <span className="block text-sm text-muted">
+            {rec.position}
+            {rec.relation && <>, {rec.relation.toLowerCase()}</>}
+          </span>
+        </span>
+        {rec.linkedIn && (
+          <a
+            href={rec.linkedIn}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${rec.name} on LinkedIn`}
+            title="LinkedIn"
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-muted transition-colors hover:bg-paper hover:text-ink"
+          >
+            <LinkedInIcon />
+          </a>
+        )}
+      </figcaption>
+    </figure>
   );
-};
+}
 
-const PageSection = ({ title, children }) => {
+function RoleNav({ id }) {
+  const { newer, older } = neighbours(id);
+  if (!newer && !older) return null;
+  const card =
+    "group flex flex-1 flex-col gap-1 rounded-2xl border border-rule p-5 transition-colors hover:border-ink";
   return (
-    <div className="flex flex-col gap-2">
-      <div className="border-b-2 border-matte p-2 font-bold lg:text-lg">
-        {title}
-      </div>
-      {children}
-    </div>
+    <nav
+      aria-label="Other roles"
+      className="mt-20 flex flex-col gap-4 sm:flex-row"
+    >
+      {newer ? (
+        <Link to={`/experience/${newer.id}`} className={card}>
+          <span className="flex items-center gap-1.5 text-sm text-muted">
+            <ArrowLeftIcon size={16} /> Later role
+          </span>
+          <span className="font-semibold">{newer.position}</span>
+          <span className="text-sm text-muted">{companyLine(newer)}</span>
+        </Link>
+      ) : (
+        <span className="hidden flex-1 sm:block" />
+      )}
+      {older ? (
+        <Link
+          to={`/experience/${older.id}`}
+          className={`${card} sm:text-right`}
+        >
+          <span className="flex items-center gap-1.5 text-sm text-muted sm:justify-end">
+            Earlier role <ArrowRightIcon size={16} />
+          </span>
+          <span className="font-semibold">{older.position}</span>
+          <span className="text-sm text-muted">{companyLine(older)}</span>
+        </Link>
+      ) : (
+        <span className="hidden flex-1 sm:block" />
+      )}
+    </nav>
   );
-};
+}
 
-export default ExperiencePage;
+export default function ExperiencePage({ notFound = false }) {
+  const { id } = useParams();
+  const exp = notFound ? null : EXPERIENCE.find((x) => x.id === id);
+
+  useEffect(() => {
+    const previous = document.title;
+    if (exp)
+      document.title = `${exp.position}, ${exp.companyName} | Sarthak Kakkar`;
+    return () => {
+      document.title = previous;
+    };
+  }, [exp]);
+
+  if (!exp) return <NotFound />;
+  const credentials = credentialsDuring(exp);
+
+  return (
+    <article className="mx-auto max-w-page px-5 pb-24 pt-10 sm:px-8 lg:pt-14">
+      <Link
+        to="/#experience"
+        className="inline-flex items-center gap-2 rounded text-sm text-muted transition-colors hover:text-ink"
+      >
+        <ArrowLeftIcon size={16} />
+        All experience
+      </Link>
+
+      <header className="mt-10 flex flex-col gap-6 sm:flex-row sm:items-center">
+        <CompanyLogo src={exp.logoPath} size="lg" />
+        <div>
+          <h1 className="text-balance text-[clamp(2rem,4.5vw,3.25rem)] font-bold leading-[1.05] tracking-display">
+            {/* Non-breaking hyphens keep words like "Co-op" together. */}
+            {exp.position.replace(/-/g, "\u2011")}
+          </h1>
+          <p className="mt-2 text-lg text-ink/80">
+            {companyLine(exp)}
+            <span className="text-muted">, {formatDuration(exp.duration)}</span>
+          </p>
+          {exp.current && <CurrentBadge className="mt-3" />}
+        </div>
+      </header>
+
+      <div className="mt-14 grid gap-14 lg:grid-cols-12 lg:gap-16">
+        <div className="space-y-14 lg:col-span-8">
+          <p className="text-xl leading-relaxed sm:text-[1.35rem]">
+            {exp.description}
+          </p>
+
+          {credentials.length > 0 && (
+            <Block title="Credentials earned in this role">
+              <CredentialList credentials={credentials} />
+            </Block>
+          )}
+
+          <Block title="Key achievements">
+            <Bullets items={exp.achievements} exp={exp} />
+          </Block>
+
+          {exp.recommendations.length > 0 && (
+            <Block
+              title={
+                exp.recommendations.length === 1
+                  ? "Recommendation"
+                  : "Recommendations"
+              }
+            >
+              <div className="space-y-6">
+                {exp.recommendations.map((rec) => (
+                  <Recommendation key={rec.name} rec={rec} />
+                ))}
+              </div>
+            </Block>
+          )}
+
+          <Block title="Responsibilities">
+            <Bullets
+              items={exp.responsibilities}
+              exp={exp}
+              empty="To be added."
+            />
+          </Block>
+        </div>
+
+        <aside className="lg:col-span-4">
+          <div className="space-y-8 lg:sticky lg:top-24">
+            <dl className="space-y-4 rounded-2xl border border-rule p-6 text-[0.95rem]">
+              <div>
+                <dt className="text-sm text-muted">Company</dt>
+                <dd>
+                  <a
+                    href={exp.companyWebsite}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link inline-flex items-center gap-1.5 font-medium"
+                  >
+                    {exp.companyName}
+                    <ExternalIcon size={14} />
+                  </a>
+                </dd>
+              </div>
+              {exp.team && (
+                <div>
+                  <dt className="text-sm text-muted">Team</dt>
+                  <dd>
+                    <a
+                      href={exp.teamWebsite}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="link inline-flex items-center gap-1.5 font-medium"
+                    >
+                      {exp.team}
+                      <ExternalIcon size={14} />
+                    </a>
+                  </dd>
+                </div>
+              )}
+              {exp.location && (
+                <div>
+                  <dt className="text-sm text-muted">Location</dt>
+                  <dd className="font-medium">{exp.location}</dd>
+                </div>
+              )}
+              <div>
+                <dt className="text-sm text-muted">Period</dt>
+                <dd className="font-medium tabular-nums">
+                  {formatDuration(exp.duration)}
+                </dd>
+              </div>
+            </dl>
+
+            <div>
+              <h2 className="text-sm font-semibold text-muted">
+                Technologies and skills
+              </h2>
+              {exp.technologies.length > 0 ? (
+                <ul className="mt-3 flex flex-wrap gap-1.5">
+                  {exp.technologies.map((t) => (
+                    <li key={t} className="tag">
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <div className="mt-3">
+                  <Placeholder exp={exp}>To be added.</Placeholder>
+                </div>
+              )}
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <RoleNav id={exp.id} />
+    </article>
+  );
+}

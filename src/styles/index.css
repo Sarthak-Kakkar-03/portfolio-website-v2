@@ -2,36 +2,141 @@
 @tailwind components;
 @tailwind utilities;
 
-/* LIGHT values you gave */
+/*
+ * Colour tokens are stored as RGB channels so Tailwind can apply opacity
+ * (e.g. bg-paper/80).
+ *
+ * Split-complementary scheme: neutrals tinted toward the blue hue, a
+ * signal blue for actions and the hero (~10% of the page), and a marigold
+ * used sparingly for recommendations. Text pairs meet WCAG AA.
+ */
 :root {
-  --highlight: #1c39bb; /* brand blue */
-  --matte: #191f22; /* near-black */
-  --surface: #f4f4f6; /* subtle gray */
-  --card: #e6e6e9ef;
+  --paper: 242 245 249;
+  --raised: 255 255 255;
+  --ink: 14 26 43;
+  --muted: 82 96 117;
+  --rule: 213 221 232;
+  --accent: 10 92 194;
+  --accent-soft: 225 236 251;
+  --on-accent: 255 255 255;
+  --warm: 242 169 59; /* fills and marks only */
+  --warm-ink: 151 87 0; /* warm text on light surfaces */
+  --warm-soft: 253 241 220;
+  color-scheme: light;
 }
 
-:root.dark,
-[data-theme="dark"] {
-  --highlight: #ff8000;
-  --matte: #e6e6e6;
-  --surface: #212122;
-  --card: #020403;
+:root.dark {
+  --paper: 11 19 32;
+  --raised: 17 28 44;
+  --ink: 231 237 245;
+  --muted: 147 163 184;
+  --rule: 34 48 70;
+  --accent: 93 178 255;
+  --accent-soft: 16 40 74;
+  --on-accent: 6 18 28;
+  --warm: 245 180 81;
+  --warm-ink: 245 180 81;
+  --warm-soft: 46 36 16;
+  color-scheme: dark;
 }
 
-section[data-fullpage] {
-  scroll-snap-align: start;
-}
+@layer base {
+  html {
+    @apply bg-paper text-ink antialiased;
+    font-family: theme("fontFamily.sans");
+    font-size: 106.25%; /* 17px body */
+    scroll-padding-top: 5rem;
+    text-rendering: optimizeLegibility;
+  }
 
-@media (min-width: 768px) {
-  html,
   body {
-    scroll-padding-top: 4rem;
+    @apply bg-paper text-ink;
+    line-height: 1.6;
+  }
+
+  ::selection {
+    @apply bg-accent text-on-accent;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
-* {
-  font-family: "Outfit", Arial, Helvetica, sans-serif;
+
+/* The one orchestrated entrance: hero content settles in on first load. */
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
-html {
-  background-color: var(--surface);
+@media (prefers-reduced-motion: no-preference) {
+  .hero-in {
+    animation: hero-in 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+}
+
+/* Preview panels fade in when the selection changes. */
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel-in {
+    animation: panel-in 220ms ease-out both;
+  }
+}
+
+@layer components {
+  /* Underline that grows from the left; used for text links. */
+  .link {
+    @apply underline decoration-rule decoration-1 underline-offset-[0.25em] transition-colors hover:text-accent hover:decoration-accent;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[0.95rem] font-medium transition-colors;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent text-on-accent hover:bg-ink hover:text-paper;
+  }
+
+  .btn-quiet {
+    @apply btn border border-rule text-ink hover:border-accent hover:text-accent;
+  }
+
+  .tag {
+    @apply inline-flex items-center rounded-full border border-rule px-2.5 py-0.5 text-[0.8rem] text-muted;
+  }
 }
