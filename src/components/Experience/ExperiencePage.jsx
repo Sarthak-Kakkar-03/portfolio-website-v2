@@ -1,6 +1,12 @@
 import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
-import { EXPERIENCE, formatDuration, neighbours } from "../../lib/experience";
+import {
+  EXPERIENCE,
+  companyLine,
+  credentialsDuring,
+  formatDuration,
+  neighbours,
+} from "../../lib/experience";
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
@@ -8,6 +14,7 @@ import {
   LinkedInIcon,
 } from "../ui/icons";
 import CompanyLogo from "./CompanyLogo";
+import { CredentialList, CurrentBadge, Placeholder } from "./CurrentRole";
 
 function NotFound() {
   return (
@@ -33,19 +40,22 @@ const Block = ({ title, children }) => (
   </section>
 );
 
-const Bullets = ({ items }) => (
-  <ul className="space-y-3.5">
-    {items.map((item) => (
-      <li key={item} className="flex gap-3.5 leading-relaxed">
-        <span
-          aria-hidden="true"
-          className="mt-[0.8em] h-px w-3 shrink-0 bg-accent"
-        />
-        <span>{item}</span>
-      </li>
-    ))}
-  </ul>
-);
+const Bullets = ({ items, exp, empty }) =>
+  items.length === 0 ? (
+    <Placeholder exp={exp}>{empty}</Placeholder>
+  ) : (
+    <ul className="space-y-3.5">
+      {items.map((item) => (
+        <li key={item} className="flex gap-3.5 leading-relaxed">
+          <span
+            aria-hidden="true"
+            className="mt-[0.8em] h-px w-3 shrink-0 bg-accent"
+          />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
 
 function Recommendation({ rec }) {
   return (
@@ -110,7 +120,7 @@ function RoleNav({ id }) {
             <ArrowLeftIcon size={16} /> Later role
           </span>
           <span className="font-semibold">{newer.position}</span>
-          <span className="text-sm text-muted">{newer.companyName}</span>
+          <span className="text-sm text-muted">{companyLine(newer)}</span>
         </Link>
       ) : (
         <span className="hidden flex-1 sm:block" />
@@ -124,7 +134,7 @@ function RoleNav({ id }) {
             Earlier role <ArrowRightIcon size={16} />
           </span>
           <span className="font-semibold">{older.position}</span>
-          <span className="text-sm text-muted">{older.companyName}</span>
+          <span className="text-sm text-muted">{companyLine(older)}</span>
         </Link>
       ) : (
         <span className="hidden flex-1 sm:block" />
@@ -147,6 +157,7 @@ export default function ExperiencePage({ notFound = false }) {
   }, [exp]);
 
   if (!exp) return <NotFound />;
+  const credentials = credentialsDuring(exp);
 
   return (
     <article className="mx-auto max-w-page px-5 pb-24 pt-10 sm:px-8 lg:pt-14">
@@ -166,9 +177,10 @@ export default function ExperiencePage({ notFound = false }) {
             {exp.position.replace(/-/g, "\u2011")}
           </h1>
           <p className="mt-2 text-lg text-ink/80">
-            {exp.companyName}
+            {companyLine(exp)}
             <span className="text-muted">, {formatDuration(exp.duration)}</span>
           </p>
+          {exp.current && <CurrentBadge className="mt-3" />}
         </div>
       </header>
 
@@ -178,8 +190,14 @@ export default function ExperiencePage({ notFound = false }) {
             {exp.description}
           </p>
 
+          {credentials.length > 0 && (
+            <Block title="Credentials earned in this role">
+              <CredentialList credentials={credentials} />
+            </Block>
+          )}
+
           <Block title="Key achievements">
-            <Bullets items={exp.achievements} />
+            <Bullets items={exp.achievements} exp={exp} />
           </Block>
 
           {exp.recommendations.length > 0 && (
@@ -199,7 +217,11 @@ export default function ExperiencePage({ notFound = false }) {
           )}
 
           <Block title="Responsibilities">
-            <Bullets items={exp.responsibilities} />
+            <Bullets
+              items={exp.responsibilities}
+              exp={exp}
+              empty="To be added."
+            />
           </Block>
         </div>
 
@@ -220,6 +242,28 @@ export default function ExperiencePage({ notFound = false }) {
                   </a>
                 </dd>
               </div>
+              {exp.team && (
+                <div>
+                  <dt className="text-sm text-muted">Team</dt>
+                  <dd>
+                    <a
+                      href={exp.teamWebsite}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="link inline-flex items-center gap-1.5 font-medium"
+                    >
+                      {exp.team}
+                      <ExternalIcon size={14} />
+                    </a>
+                  </dd>
+                </div>
+              )}
+              {exp.location && (
+                <div>
+                  <dt className="text-sm text-muted">Location</dt>
+                  <dd className="font-medium">{exp.location}</dd>
+                </div>
+              )}
               <div>
                 <dt className="text-sm text-muted">Period</dt>
                 <dd className="font-medium tabular-nums">
@@ -232,13 +276,19 @@ export default function ExperiencePage({ notFound = false }) {
               <h2 className="text-sm font-semibold text-muted">
                 Technologies and skills
               </h2>
-              <ul className="mt-3 flex flex-wrap gap-1.5">
-                {exp.technologies.map((t) => (
-                  <li key={t} className="tag">
-                    {t}
-                  </li>
-                ))}
-              </ul>
+              {exp.technologies.length > 0 ? (
+                <ul className="mt-3 flex flex-wrap gap-1.5">
+                  {exp.technologies.map((t) => (
+                    <li key={t} className="tag">
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <div className="mt-3">
+                  <Placeholder exp={exp}>To be added.</Placeholder>
+                </div>
+              )}
             </div>
           </div>
         </aside>

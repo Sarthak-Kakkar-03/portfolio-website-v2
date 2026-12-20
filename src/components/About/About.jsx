@@ -90,7 +90,7 @@ export default function About() {
               Associate Forward Deployed Engineer
             </span>
             <span className="block text-muted">
-              Coforge, Princeton, New Jersey, since Oct 2026
+              Momentuum blue at Coforge, Princeton, New Jersey, since Oct 2026
             </span>
           </dd>
           <dt className="text-muted">Education</dt>
