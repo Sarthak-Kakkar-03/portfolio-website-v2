@@ -1,7 +1,3 @@
-function getRandomSpeed() {
-  return 0.8 + Math.random() * 0.7;
-}
-
 function LetterDisplay({ word }) {
   return (
     <span className="word inline-flex whitespace-nowrap">

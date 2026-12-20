@@ -1,5 +1,4 @@
 import React from "react";
-import paragraphs from "/src/data/about.json";
 
 const About = () => {
   return (

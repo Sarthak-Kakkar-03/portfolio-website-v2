@@ -1,15 +1,11 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import "@fontsource-variable/schibsted-grotesk";
 import "./styles/index.css";
 import App from "./App.jsx";
 
-const media = window.matchMedia("(prefers-color-scheme: dark)");
-document.documentElement.classList.toggle("dark", media.matches);
-
-media.addEventListener("change", (e) => {
-  document.documentElement.classList.toggle("dark", e.matches);
-});
-
+// The theme class is set before first paint by the inline script in
+// index.html; useTheme() keeps it in sync afterwards.
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <App />

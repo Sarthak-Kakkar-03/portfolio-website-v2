@@ -6,7 +6,6 @@ const Experience = () => {
   //console.log(experienceData);
   return (
     <div className="flex flex-col justify-start gap-3 items-stretch px-5 lg:px-[100px] text-matte">
-      <h1 className="font-extrabold text-4xl text-matte">My Experience</h1>
       <div className="grid grid-cols-1 gap-5">
         {experienceData.map((exp) => {
           return (
@@ -45,7 +44,7 @@ const Experience = () => {
               >
                 <div className="flex justify-center items-center aspect-square p-2 lg:p-5">
                   <div className="rounded-xl aspect-square flex justify-center items-center bg-surface p-1.5 max-h-[75px] lg:max-h-[150px]">
-                    <img src={exp.logoPath} alt="${}" />
+                    <img src={exp.logoPath} alt="" />
                   </div>
                 </div>
                 <div className="flex flex-col w-full p-2 lg:p-5 justify-around">
