@@ -37,7 +37,7 @@ function useActiveSection(enabled) {
 
 const Logo = () => (
   <img
-    src="/assets/sk_icon.png"
+    src="/assets/sk_icon.webp"
     alt=""
     width="40"
     height="32"
