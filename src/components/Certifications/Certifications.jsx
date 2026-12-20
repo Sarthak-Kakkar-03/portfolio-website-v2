@@ -4,7 +4,6 @@ import { ExternalIcon } from "../ui/icons";
 // Seal colour per issuer, so badges from the same issuer read as a set.
 const SEAL = {
   AWS: "text-accent",
-  GB: "text-ink",
 };
 
 /** Hexagonal seal with the issuer's short name. */
@@ -42,11 +41,27 @@ function Seal({ label }) {
   );
 }
 
+/** The issuer's badge art, or a drawn seal when there is none. */
+function Mark({ cert }) {
+  if (!cert.image) return <Seal label={cert.issuerShort} />;
+  return (
+    <img
+      src={cert.image}
+      alt=""
+      width={240}
+      height={240}
+      loading="lazy"
+      decoding="async"
+      className="h-20 w-20 shrink-0 object-contain"
+    />
+  );
+}
+
 function Badge({ cert }) {
   const body = (
     <>
       <div className="flex items-start gap-4">
-        <Seal label={cert.issuerShort} />
+        <Mark cert={cert} />
         <div className="min-w-0 pt-1">
           <h3 className="font-semibold leading-snug">{cert.name}</h3>
           <p className="mt-1 text-sm text-muted">{cert.issuer}</p>
@@ -71,7 +86,7 @@ function Badge({ cert }) {
         )}
       </dl>
       {cert.url && (
-        <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent">
+        <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-medium text-accent">
           Show credential <ExternalIcon size={14} />
         </span>
       )}

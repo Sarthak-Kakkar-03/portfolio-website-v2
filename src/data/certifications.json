@@ -6,7 +6,8 @@
     "issued": "Nov 2026",
     "expires": "Nov 2029",
     "credentialId": "",
-    "url": ""
+    "url": "https://www.credly.com/badges/4bd0c2a1-77d6-4aa6-99ce-1ef9451d2132/public_url",
+    "image": "/assets/certifications/aws-developer-associate.webp"
   },
   {
     "name": "AWS Partner: Forward Deployed Engineer (FDE) - Validated",
@@ -15,7 +16,8 @@
     "issued": "Dec 2026",
     "expires": "Dec 2027",
     "credentialId": "",
-    "url": ""
+    "url": "https://www.credly.com/badges/3127c43b-ffad-4b3e-843f-66a60e91fb9f/public_url",
+    "image": "/assets/certifications/aws-fde-validated.webp"
   },
   {
     "name": "AWS Databases for Agentic AI Demonstrated",
@@ -24,7 +26,8 @@
     "issued": "Dec 2026",
     "expires": "Dec 2027",
     "credentialId": "",
-    "url": ""
+    "url": "https://www.credly.com/badges/793c9191-25c9-4851-8564-49185a4415e7/public_url",
+    "image": "/assets/certifications/aws-databases-agentic-ai.webp"
   },
   {
     "name": "AWS Partner: Agentic AI Technical Learning Plan Assessment - Training Badge",
@@ -33,24 +36,27 @@
     "issued": "Dec 2026",
     "expires": "",
     "credentialId": "",
-    "url": ""
+    "url": "https://www.credly.com/badges/604cae43-080d-4a4c-a8a8-0ad596cb373d/public_url",
+    "image": "/assets/certifications/aws-agentic-ai-training.webp"
   },
   {
     "name": "SpaceXSI Partner Network Accreditation: Forward Deployed Engineer",
-    "issuer": "Grok Build",
-    "issuerShort": "GB",
+    "issuer": "SpaceX Super Intelligence",
+    "issuerShort": "SXSI",
     "issued": "Dec 2026",
     "expires": "Jun 2027",
     "credentialId": "203674402",
-    "url": ""
+    "url": "https://www.credential.net/9c7039ca-5be3-49f4-b265-dfda385323e7",
+    "image": "/assets/certifications/spacexsi-fde.webp"
   },
   {
     "name": "SpaceXSI Partner Network Accreditation: Technical Architect",
-    "issuer": "Grok Build",
-    "issuerShort": "GB",
+    "issuer": "SpaceX Super Intelligence",
+    "issuerShort": "SXSI",
     "issued": "Dec 2026",
     "expires": "Jun 2027",
     "credentialId": "203239376",
-    "url": ""
+    "url": "https://www.credential.net/d2938902-8105-45fb-a74f-57614ede78f6",
+    "image": "/assets/certifications/spacexsi-technical-architect.webp"
   }
 ]
