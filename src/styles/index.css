@@ -4,29 +4,39 @@
 
 /*
  * Colour tokens are stored as RGB channels so Tailwind can apply opacity
- * (e.g. bg-paper/80). Light: cool paper, blue-black ink, ocean-blue accent.
+ * (e.g. bg-paper/80).
+ *
+ * Split-complementary scheme: neutrals tinted toward the blue hue, a
+ * signal blue for actions and the hero (~10% of the page), and a marigold
+ * used sparingly for recommendations. Text pairs meet WCAG AA.
  */
 :root {
-  --paper: 243 245 246;
+  --paper: 242 245 249;
   --raised: 255 255 255;
-  --ink: 15 26 36;
-  --muted: 85 98 110;
-  --rule: 214 220 224;
-  --accent: 11 95 174;
-  --accent-soft: 227 238 248;
+  --ink: 14 26 43;
+  --muted: 82 96 117;
+  --rule: 213 221 232;
+  --accent: 10 92 194;
+  --accent-soft: 225 236 251;
   --on-accent: 255 255 255;
+  --warm: 242 169 59; /* fills and marks only */
+  --warm-ink: 151 87 0; /* warm text on light surfaces */
+  --warm-soft: 253 241 220;
   color-scheme: light;
 }
 
 :root.dark {
-  --paper: 13 19 24;
-  --raised: 20 28 35;
-  --ink: 230 235 239;
-  --muted: 147 161 173;
-  --rule: 36 48 58;
-  --accent: 90 176 242;
-  --accent-soft: 18 41 59;
+  --paper: 11 19 32;
+  --raised: 17 28 44;
+  --ink: 231 237 245;
+  --muted: 147 163 184;
+  --rule: 34 48 70;
+  --accent: 93 178 255;
+  --accent-soft: 16 40 74;
   --on-accent: 6 18 28;
+  --warm: 245 180 81;
+  --warm-ink: 245 180 81;
+  --warm-soft: 46 36 16;
   color-scheme: dark;
 }
 
@@ -119,11 +129,11 @@
   }
 
   .btn-primary {
-    @apply btn bg-ink text-paper hover:bg-accent hover:text-on-accent;
+    @apply btn bg-accent text-on-accent hover:bg-ink hover:text-paper;
   }
 
   .btn-quiet {
-    @apply btn border border-rule text-ink hover:border-ink;
+    @apply btn border border-rule text-ink hover:border-accent hover:text-accent;
   }
 
   .tag {

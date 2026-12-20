@@ -169,7 +169,7 @@ export default function Contact() {
         </p>
         <a
           href={`mailto:${SITE.email}`}
-          className="mt-4 block break-all text-[clamp(1.5rem,3vw,2.25rem)] font-semibold tracking-heading transition-colors hover:text-accent"
+          className="mt-4 block break-all text-[clamp(1.5rem,3vw,2.25rem)] font-semibold tracking-heading text-accent transition-colors hover:text-ink"
         >
           {SITE.email}
         </a>
