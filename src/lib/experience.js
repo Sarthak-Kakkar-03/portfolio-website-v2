@@ -91,3 +91,11 @@ export function credentialsDuring(exp) {
   const start = monthValue(exp.duration.split(/\s+-\s+/)[0]);
   return certifications.filter((c) => monthValue(c.issued) >= start);
 }
+
+/** The role marked `"current": true` in experience.json, if any. */
+export const CURRENT_ROLE = EXPERIENCE.find((e) => e.current) ?? null;
+
+/** "October 2026 - Present" → "Oct 2026" */
+export function startLabel(exp) {
+  return formatDuration(exp.duration).split(" – ")[0];
+}

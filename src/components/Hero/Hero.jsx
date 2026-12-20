@@ -1,3 +1,4 @@
+import { CURRENT_ROLE } from "../../lib/experience";
 import { SITE } from "../../lib/site";
 import { FileIcon, GitHubIcon, LinkedInIcon, MailIcon } from "../ui/icons";
 import LetterCollision from "./LetterExplosion/LetterCollision";
@@ -18,28 +19,32 @@ export default function Hero() {
             className="hero-in text-[clamp(3.25rem,10vw,8rem)] font-bold leading-[0.92] tracking-display"
             style={{ "--d": "0ms" }}
           >
-            Sarthak Kakkar
+            {SITE.name}
           </h1>
 
           <p
             className="hero-in mt-7 max-w-2xl text-xl leading-snug text-ink sm:text-2xl"
             style={{ "--d": "90ms" }}
           >
-            Software engineer building end-to-end systems that bridge
-            specialized hardware and AI-driven workflows.
+            {SITE.tagline}
           </p>
 
           <div
             className="hero-in mt-5 space-y-1 text-[0.95rem] text-muted"
             style={{ "--d": "160ms" }}
           >
+            {CURRENT_ROLE && (
+              <p>
+                <span className="font-medium text-ink">
+                  {CURRENT_ROLE.position} at {CURRENT_ROLE.companyName}
+                </span>
+                {CURRENT_ROLE.location && `, ${CURRENT_ROLE.location}`}
+              </p>
+            )}
             <p>
-              <span className="font-medium text-ink">
-                Associate Forward Deployed Engineer at Coforge
-              </span>
-              , Princeton, New Jersey
+              {SITE.education.degreeShort}, {SITE.education.school}, Class of{" "}
+              {SITE.education.classOf}
             </p>
-            <p>B.S. Computer Science, Northeastern University, Class of 2026</p>
           </div>
 
           <div

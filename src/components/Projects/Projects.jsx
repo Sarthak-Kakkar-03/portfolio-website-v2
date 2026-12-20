@@ -2,23 +2,11 @@ import { useId, useState } from "react";
 import projects from "../../data/projects/projects.json";
 import { ExternalIcon, GitHubIcon, PlusIcon } from "../ui/icons";
 
-const FEATURED = [
-  "PawtoGrader",
-  "Retrieval-as-a-Service (RaaS)",
-  "AI Powered Communication Assistant",
-];
-
-// Logos and icons sit inside the frame; screenshots and artwork fill it.
-const CONTAIN = new Set([
-  "/assets/projects/pawtograder.webp",
-  "/assets/projects/pl.webp",
-  "/assets/projects/project.webp",
-]);
-
-const featured = FEATURED.map((t) =>
-  projects.find((p) => p.title === t),
-).filter(Boolean);
-const others = projects.filter((p) => !FEATURED.includes(p.title));
+// In projects.json, `"featured": true` puts a project in the large cards at the
+// top (in file order), and `"imageFit": "contain"` sits a logo or icon inside
+// its frame instead of filling it like a screenshot.
+const featured = projects.filter((p) => p.featured);
+const others = projects.filter((p) => !p.featured);
 
 function ProjectLinks({ project, compact = false }) {
   const links = [
@@ -74,8 +62,9 @@ const Tags = ({ items, limit = Infinity }) => {
   );
 };
 
-function ProjectImage({ src, className = "" }) {
-  const contain = CONTAIN.has(src);
+function ProjectImage({ project, className = "" }) {
+  const src = project.imageSrc;
+  const contain = project.imageFit === "contain";
   return (
     <div
       className={`overflow-hidden rounded-2xl border border-rule ${contain ? "bg-white" : "bg-raised"} ${className}`}
@@ -99,7 +88,7 @@ function FeaturedProject({ project }) {
   return (
     <article className="grid gap-8 border-t border-rule py-12 first:border-t-0 first:pt-0 lg:grid-cols-12 lg:gap-12">
       <ProjectImage
-        src={project.imageSrc}
+        project={project}
         className="aspect-[16/10] lg:col-span-5"
       />
       <div className="lg:col-span-7">
@@ -208,7 +197,7 @@ function ProjectRow({ project }) {
             </div>
           </div>
           <ProjectImage
-            src={project.imageSrc}
+            project={project}
             className="aspect-[4/3] md:col-span-4"
           />
         </div>
