@@ -15,11 +15,6 @@ export default {
         accent: token("accent"),
         "accent-soft": token("accent-soft"),
         "on-accent": token("on-accent"),
-        // Legacy aliases, removed once every component is migrated.
-        highlight: token("accent"),
-        matte: token("ink"),
-        surface: token("paper"),
-        card: token("raised"),
       },
       fontFamily: {
         sans: [

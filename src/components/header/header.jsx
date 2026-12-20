@@ -93,7 +93,7 @@ export default function Header() {
             onClick={() => isHome && window.scrollTo({ top: 0 })}
           >
             <Logo />
-            <span className="hidden text-[0.95rem] font-semibold tracking-heading sm:inline">
+            <span className="hidden whitespace-nowrap text-[0.95rem] font-semibold tracking-heading lg:inline">
               {SITE.name}
             </span>
           </Link>
